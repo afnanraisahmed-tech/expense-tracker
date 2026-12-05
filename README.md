@@ -1,22 +1,16 @@
-# Daymark
+# React + Vite
 
-A responsive Todo app UI built with React, Vite, and CSS Modules. This is a static design preview with sample tasks; it does not include task behavior, state management, or an API.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-## Run locally
+Currently, two official plugins are available:
 
-```bash
-npm install
-npm run dev
-```
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://github.com/oxc-project/oxc)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://github.com/vitejs/vite-plugin-react-swc)
 
-Open the local URL printed by Vite. To create a production build, run `npm run build`.
+## React Compiler
 
-## UI preview
+The React Compiler is not enabled on this template because of its impact on build performance. To add it, see [the React documentation](https://react.dev/learn/react-compiler/installation).
 
-The interface adapts to desktop, tablet, and mobile widths. Use the browser's responsive design mode to preview smaller screens.
+## Expanding the ESLint configuration
 
-### Screenshots
-
-| Desktop | Mobile |
-| --- | --- |
-| ![Desktop UI](./screenshots/desktop.png) | ![Mobile UI](./screenshots/mobile.png) |
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [Vite React TypeScript template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts).
