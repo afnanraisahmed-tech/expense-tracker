@@ -1,0 +1,7 @@
+# Expense Tracker
+
+> A browser-based expense tracker for organizing and understanding personal spending.
+
+## App
+
+- [Expense Tracker](/): Add, edit, delete, search, and filter expenses saved in this browser.

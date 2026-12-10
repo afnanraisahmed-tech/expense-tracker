@@ -1,27 +1,60 @@
+import ExpenseCard from '../components/ExpenseCard';
+import SearchBar from '../components/SearchBar';
 import styles from './style.module.css';
 
-const ExpenseList = ({ expenses }) => {
+function ExpenseList({
+  expenses,
+  totalExpenses,
+  searchQuery,
+  onSearchChange,
+  selectedCategory,
+  onCategoryChange,
+  onEdit,
+  onDelete,
+}) {
+  const isFiltering = Boolean(searchQuery.trim()) || selectedCategory !== 'All categories';
+
   return (
-    <div className={styles.listCard}>
-      <h2 className={styles.listTitle}>Recent Expenses</h2>
+    <section className={styles.listCard} id="expenses" aria-labelledby="expense-list-title">
+      <div className={styles.listHeading}>
+        <div>
+          <p className={styles.eyebrow}>YOUR ACTIVITY</p>
+          <h2 id="expense-list-title">Recent expenses</h2>
+        </div>
+        <span className={styles.count}>{totalExpenses} {totalExpenses === 1 ? 'entry' : 'entries'}</span>
+      </div>
+
+      <SearchBar
+        searchQuery={searchQuery}
+        onSearchChange={onSearchChange}
+        selectedCategory={selectedCategory}
+        onCategoryChange={onCategoryChange}
+      />
 
       {expenses.length === 0 ? (
-        <p className={styles.empty}>No expenses added yet.</p>
+        <div className={styles.empty}>
+          <span className={styles.emptyIcon} aria-hidden="true">⌕</span>
+          <h3>{isFiltering ? 'No matching expenses' : 'Nothing here yet'}</h3>
+          <p>
+            {isFiltering
+              ? 'Try another search or category.'
+              : 'Add your first expense to start keeping track.'}
+          </p>
+        </div>
       ) : (
-        <ul className={styles.list}>
+        <div className={styles.list}>
           {expenses.map((expense) => (
-            <li key={expense.id} className={styles.listItem}>
-              <div className={styles.itemInfo}>
-                <h3 className={styles.itemTitle}>{expense.title}</h3>
-                <p className={styles.itemMeta}>{expense.category} • {expense.date}</p>
-              </div>
-              <span className={styles.itemAmount}>-${expense.amount}</span>
-            </li>
+            <ExpenseCard
+              key={expense.id}
+              expense={expense}
+              onEdit={onEdit}
+              onDelete={onDelete}
+            />
           ))}
-        </ul>
+        </div>
       )}
-    </div>
+    </section>
   );
-};
+}
 
 export default ExpenseList;

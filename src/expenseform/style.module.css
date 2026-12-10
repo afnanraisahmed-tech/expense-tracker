@@ -1,216 +1,427 @@
 .formCard {
-  background-color: #1E1E1E;
-  padding: 25px;
-  border-radius: 16px;
-  border: 1px solid #333333;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-  margin-bottom: 30px;
-}
-
-.formTitle {
-  margin-top: 0;
-  margin-bottom: 20px;
-  color: #FFFFFF;
-  font-size: 1.4rem;
-}
-
-.formGrid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-}
-
-.inputGroup {
   display: flex;
+  min-height: min(690px, calc(100vh - 68px));
+  flex-direction: column;
+  padding: 22px 34px 28px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  transition: border-color 160ms ease;
+}
+
+.formCard:hover {
+  border-color: #444;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  margin-bottom: 30px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--border);
+}
+
+.heading h1 {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+  font-weight: 750;
+  letter-spacing: -0.025em;
+}
+
+.form {
+  display: flex;
+  flex: 1;
   flex-direction: column;
 }
 
-.inputGroup label {
-  font-size: 0.9rem;
-  color: #D1D5DB;
-  margin-bottom: 8px;
-  font-weight: 500;
-  transition: color 0.2s;
+.formLayout {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+  align-items: start;
+  gap: clamp(28px, 6vw, 78px);
 }
 
-.focused label {
-  color: #FFFFFF;
+.fieldColumn {
+  display: grid;
+  align-content: start;
+  gap: 16px;
 }
 
-.inputGroup input,
-.inputGroup select {
-  padding: 12px;
-  border: 1px solid #444444;
+.field {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: 88px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 12px;
+}
+
+.field label {
+  grid-column: 1;
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.field input,
+.field select,
+.field textarea {
+  grid-column: 2;
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
   border-radius: 8px;
-  font-size: 1rem;
   outline: none;
-  background-color: #2A2A2A;
-  color: #FFFFFF;
-  transition: all 0.2s;
+  background: #f7f7f7;
+  color: #111;
+  font: inherit;
+  font-size: 0.84rem;
+  transition: border-color 160ms ease, background 160ms ease;
 }
 
-.inputGroup input::placeholder {
-  color: #9CA3AF;
+.field input,
+.field select {
+  height: 42px;
 }
 
-.inputGroup input:focus,
-.inputGroup select:focus {
-  border-color: #9CA3AF;
-  background-color: #333333;
-  box-shadow: 0 0 0 3px rgba(156, 163, 175, 0.2);
+.field textarea {
+  min-height: 78px;
+  resize: vertical;
+  line-height: 1.5;
+  grid-row: span 2;
 }
 
-::-webkit-calendar-picker-indicator {
-  filter: invert(1);
-  cursor: pointer;
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #777;
 }
 
-.fullWidth {
-  grid-column: span 2;
-  margin-top: 10px;
+.field input:hover,
+.field select:hover,
+.field textarea:hover {
+  border-color: #444;
+  background: #444;
+  color: #fff;
 }
 
-.submitBtn {
-  width: 100%;
-  padding: 14px;
-  background-color: #4B5563;
-  color: #FFFFFF;
-  border: none;
-  border-radius: 8px;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s;
+.field input:hover::placeholder,
+.field textarea:hover::placeholder {
+  color: #ccc;
 }
 
-.submitBtn:hover {
-  background-color: #374151;
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: #444;
+  background: #fff;
+  color: #111;
 }
 
-.modalOverlay {
-  position: fixed;
-  z-index: 10;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 20px;
-  background: rgba(5, 8, 6, 0.76);
-  backdrop-filter: blur(5px);
-  animation: fadeIn 160ms ease-out;
+.field input[type="date"] {
+  color-scheme: light;
 }
 
-.modal {
+.field select option {
+  background: #fff;
+  color: #111;
+}
+
+.descriptionField {
+  align-items: start;
+}
+
+.descriptionField label {
+  padding-top: 12px;
+}
+
+.amountInput {
+  grid-column: 2;
+  min-width: 0;
   position: relative;
-  width: min(100%, 390px);
-  padding: 34px 30px 28px;
-  border: 1px solid #3b463e;
-  border-radius: 18px;
-  background: linear-gradient(145deg, #242b26, #181c19);
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
-  color: #f7f8f6;
-  text-align: center;
-  animation: riseIn 180ms ease-out;
 }
 
-.modalClose {
+.amountInput span {
   position: absolute;
-  top: 12px;
-  right: 14px;
-  display: grid;
-  width: 32px;
-  height: 32px;
-  place-items: center;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: #a7b0a9;
-  font-size: 24px;
-  line-height: 1;
-  transition: background 160ms ease, color 160ms ease;
+  top: 50%;
+  left: 12px;
+  color: #111;
+  font-size: 0.84rem;
+  transform: translateY(-50%);
 }
 
-.modalClose:hover {
-  background: #343c36;
+.amountInput input {
+  padding-left: 26px;
+}
+
+.invoicePanel {
+  display: grid;
+  min-height: min(432px, 55vh);
+  align-content: center;
+  justify-items: center;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #f1f1f1;
+  color: #111;
+  text-align: center;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.invoicePanel:hover {
+  border-color: #444;
+  background: #444;
   color: #fff;
 }
 
-.modalIcon {
-  display: grid;
-  width: 52px;
-  height: 52px;
-  place-items: center;
-  margin: 0 auto 17px;
-  border: 1px solid rgba(224, 169, 102, 0.35);
-  border-radius: 16px;
-  background: rgba(224, 169, 102, 0.12);
-  color: #e7b572;
-  font-size: 25px;
-  font-weight: 700;
-}
-
-.modalEyebrow {
-  margin: 0 0 7px;
-  color: #a9b5aa;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1.8px;
-}
-
-.modalTitle {
-  margin: 0;
+.invoicePanel:hover .pdfIcon {
+  border-color: #777;
+  background: #555;
   color: #fff;
-  font-size: 23px;
-  font-weight: 700;
-  letter-spacing: -0.5px;
 }
 
-.modalMessage {
-  margin: 10px 0 24px;
-  color: #c1c9c2;
-  font-size: 14px;
-  line-height: 1.6;
+.invoicePanel:hover .invoiceName {
+  color: #fff;
 }
 
-.modalButton {
+.invoicePanel:hover .removeInvoice {
+  border-color: #777;
+  background: #555;
+  color: #fff;
+}
+
+.uploadLabel,
+.invoicePreview {
+  display: grid;
   width: 100%;
-  min-height: 44px;
-  border: 1px solid #588264;
-  border-radius: 9px;
-  background: #376b50;
+  height: 100%;
+  align-content: center;
+  justify-items: center;
+  gap: 8px;
+  padding: 18px;
+}
+
+.uploadLabel {
+  cursor: pointer;
+}
+
+.uploadLabel:hover .invoicePlus {
   color: #fff;
-  font-size: 13px;
+}
+
+.uploadLabel:hover .uploadTitle,
+.uploadLabel:hover .invoiceNote {
+  color: #fff;
+}
+
+.fileInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.fileInput:focus-visible + .invoicePlus {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+}
+
+.invoicePlus {
+  color: #111;
+  font-size: 4.5rem;
+  font-weight: 300;
+  line-height: 0.8;
+}
+
+.uploadTitle {
+  color: #111;
+  font-size: 0.84rem;
+}
+
+.invoiceNote {
+  color: #666;
+  font-size: 0.7rem;
+}
+
+.invoicePreview img {
+  max-width: 100%;
+  max-height: 230px;
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+.pdfIcon {
+  display: grid;
+  width: 70px;
+  height: 84px;
+  place-items: center;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+  background: #e8e8e8;
+  color: #111;
+  font-size: 1rem;
+  font-weight: 750;
+}
+
+.invoiceName {
+  max-width: 100%;
+  overflow: hidden;
+  color: #222;
+  font-size: 0.78rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.removeInvoice {
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #eee;
+  color: #111;
+  font: inherit;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.removeInvoice:hover {
+  border-color: #444;
+  background: #444;
+  color: #fff;
+}
+
+.uploadError {
+  margin: 12px 0 0;
+  color: #555;
+  font-size: 0.78rem;
+}
+
+.optional {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 500;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.submitButton,
+.cancelButton {
+  min-width: 124px;
+  min-height: 42px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.8rem;
   font-weight: 700;
-  transition: background 160ms ease, transform 160ms ease;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease;
 }
 
-.modalButton:hover {
-  transform: translateY(-1px);
-  background: #447b5d;
+.submitButton {
+  background: #111;
+  color: #fff;
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+.submitButton:hover {
+  background: #444;
 }
 
-@keyframes riseIn {
-  from { opacity: 0; transform: translateY(8px) scale(0.98); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+.cancelButton {
+  border-color: #ccc;
+  background: #fff;
+  color: #111;
 }
 
-@media (max-width: 600px) {
-  .formGrid {
+.cancelButton:hover {
+  border-color: #444;
+  background: #444;
+  color: #fff;
+}
+
+@media (max-width: 900px) {
+  .formCard {
+    min-height: min(690px, calc(100vh - 40px));
+    padding: 22px 24px 24px;
+  }
+
+  .formLayout {
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 0.8fr);
+    gap: 24px;
+  }
+
+  .field {
+    grid-template-columns: 76px minmax(0, 1fr);
+    column-gap: 9px;
+  }
+}
+
+@media (max-width: 760px) {
+  .formCard {
+    min-height: 0;
+  }
+
+  .formLayout {
     grid-template-columns: 1fr;
   }
 
-  .fullWidth {
-    grid-column: span 1;
+  .invoicePanel {
+    min-height: 210px;
+  }
+}
+
+@media (max-width: 520px) {
+  .formCard {
+    padding: 20px 16px;
+  }
+
+  .heading {
+    margin-bottom: 22px;
+  }
+
+  .field {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+
+  .field label,
+  .field input,
+  .field select,
+  .field textarea,
+  .amountInput {
+    grid-column: 1;
+  }
+
+  .field textarea {
+    grid-row: auto;
+  }
+
+  .descriptionField label {
+    padding-top: 0;
+  }
+
+  .actions {
+    padding-top: 20px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .modalOverlay,
-  .modal {
-    animation: none;
+  .field input,
+  .field select,
+  .field textarea,
+  .submitButton,
+  .cancelButton {
+    transition: none;
   }
 }

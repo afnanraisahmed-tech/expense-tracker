@@ -1,0 +1,112 @@
+.controls {
+  display: flex;
+  gap: 10px;
+}
+
+.search,
+.filter {
+  display: flex;
+  min-width: 0;
+  height: 42px;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #fff;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.search:hover,
+.filter:hover {
+  border-color: #444;
+  background: #444;
+  color: #fff;
+}
+
+.search:hover input,
+.filter:hover select,
+.filter:hover .filterLabel {
+  color: #fff;
+}
+
+.search:hover input::placeholder {
+  color: #ccc;
+}
+
+.search:hover svg {
+  stroke: #fff;
+}
+
+.search {
+  flex: 1;
+  gap: 9px;
+  padding: 0 11px;
+}
+
+.search svg {
+  width: 17px;
+  flex: 0 0 17px;
+  stroke: #b7b7b7;
+  stroke-linecap: round;
+  stroke-width: 1.8;
+}
+
+.search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8rem;
+}
+
+.search input::placeholder {
+  color: #777;
+}
+
+.filter {
+  position: relative;
+  gap: 4px;
+  padding: 0 10px;
+}
+
+.filterLabel {
+  color: var(--muted);
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
+
+.filter select {
+  max-width: 125px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.search:focus-within,
+.filter:focus-within {
+  border-color: #444;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.12);
+}
+
+@media (max-width: 500px) {
+  .controls {
+    flex-direction: column;
+  }
+
+  .filter {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .filter select {
+    max-width: none;
+    flex: 1;
+    text-align: right;
+  }
+}

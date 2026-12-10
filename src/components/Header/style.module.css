@@ -1,0 +1,146 @@
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  height: 100vh;
+  min-height: 560px;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 18px 16px 25px;
+  background: #000;
+}
+
+.profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 0 0 42px;
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+
+.avatar {
+  display: grid;
+  width: 76px;
+  height: 76px;
+  place-items: center;
+  border: 2px solid #777;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #777, #3b3b3b 58%, #111);
+  color: #fff;
+  font-size: 1.35rem;
+  font-weight: 750;
+}
+
+.navigation {
+  display: grid;
+  gap: 8px;
+}
+
+.navItem {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #ddd;
+  font-size: 0.95rem;
+  font-weight: 550;
+  text-decoration: none;
+}
+
+.navItem[href]:hover,
+.navItem[href]:focus-visible {
+  background: #444;
+  color: #fff;
+}
+
+.active {
+  border-color: #555;
+  background: #333;
+  color: #fff;
+}
+
+.navIcon {
+  display: inline-grid;
+  width: 20px;
+  flex: 0 0 20px;
+  place-items: center;
+  color: #ccc;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.active .navIcon {
+  color: #fff;
+}
+
+.wordmark {
+  display: grid;
+  gap: 3px;
+  justify-items: center;
+  margin-top: auto;
+  color: #fff;
+  font-size: 1.12rem;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+}
+
+.wordmark > span:last-child span {
+  color: #fff;
+}
+
+.wordmarkIcon {
+  color: #fff;
+  font-size: 1.65rem;
+  line-height: 1;
+}
+
+@media (max-width: 760px) {
+  .sidebar {
+    position: static;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 0;
+    padding: 12px 16px;
+  }
+
+  .profile {
+    min-width: 0;
+    flex-direction: row;
+    gap: 10px;
+    padding: 0 0 12px;
+    font-size: 0.8rem;
+  }
+
+  .avatar {
+    width: 34px;
+    height: 34px;
+    font-size: 0.9rem;
+  }
+
+  .navigation {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    gap: 6px;
+    overflow-x: auto;
+  }
+
+  .navItem {
+    min-height: 40px;
+    flex: 0 0 auto;
+    gap: 7px;
+    padding: 0 10px;
+    font-size: 0.82rem;
+  }
+
+  .wordmark {
+    display: none;
+  }
+}

@@ -1,63 +1,89 @@
 .listCard {
-  background-color: #1E1E1E;
-  padding: 25px;
-  border-radius: 16px;
-  border: 1px solid #333333;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  min-width: 0;
+  padding: 23px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  transition: border-color 160ms ease, background 160ms ease;
 }
 
-.listTitle {
-  margin-top: 0;
-  margin-bottom: 20px;
-  color: #FFFFFF;
-  font-size: 1.4rem;
+.listCard:hover {
+  border-color: #444;
+}
+
+.listHeading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 19px;
+}
+
+.eyebrow {
+  margin: 0 0 5px;
+  color: var(--accent);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.listHeading h2 {
+  margin: 0;
+  color: var(--text);
+  font-size: 1.16rem;
+  letter-spacing: -0.035em;
+}
+
+.count {
+  padding: 6px 9px;
+  border-radius: 7px;
+  background: var(--surface-soft);
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 .list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.listItem {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 16px 0;
-  border-bottom: 1px solid #333333;
-}
-
-.listItem:last-child {
-  border-bottom: none;
-}
-
-.itemInfo {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.itemTitle {
-  margin: 0;
-  font-size: 1.1rem;
-  color: #FFFFFF;
-  font-weight: 600;
-}
-
-.itemMeta {
-  margin: 0;
-  font-size: 0.85rem;
-  color: #9CA3AF;
-}
-
-.itemAmount {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: #F87171;
+  margin-top: 8px;
 }
 
 .empty {
-  color: #6B7280;
+  display: grid;
+  min-height: 230px;
+  align-content: center;
+  justify-items: center;
+  padding: 22px 10px;
   text-align: center;
-  font-style: italic;
+}
+
+.emptyIcon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  margin-bottom: 12px;
+  border-radius: 15px;
+  background: var(--surface-soft);
+  color: #111;
+  font-size: 1.6rem;
+}
+
+.empty h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.92rem;
+}
+
+.empty p {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+@media (max-width: 420px) {
+  .listCard {
+    padding: 19px;
+  }
 }
